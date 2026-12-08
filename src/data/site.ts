@@ -23,7 +23,6 @@ export const LUNIT_CASE_STUDY = '/case-studies/lunit-data-management/';
 export const professionalProjects = [
   {
     id: 'lunit-pipeline',
-    caseStudy: LUNIT_CASE_STUDY,
     tags: ['Python', 'Prefect', 'Kubernetes', 'GCP', 'Terraform'],
   },
   {
