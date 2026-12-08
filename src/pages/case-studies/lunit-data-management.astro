@@ -1,0 +1,75 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { homePath } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+import { content } from '../../data/content';
+import { LUNIT_CASE_STUDY } from '../../data/site';
+import { Content, frontmatter } from '../../case-studies/lunit-data-management.md';
+
+// Case studies are written in English only for now
+const lang = 'en';
+const t = useTranslations(lang);
+const c = content[lang];
+---
+
+<Layout
+  lang={lang}
+  title={`${frontmatter.title} | ${c.meta.title}`}
+  description={frontmatter.description}
+  footerName={c.footerName}
+  ogType="article"
+  alternatePaths={{ en: LUNIT_CASE_STUDY }}
+>
+  <article class="max-w-3xl mx-auto px-6 py-16">
+    <a href={`${homePath(lang)}#professional-projects`} class="text-sm text-text-muted hover:text-text transition-colors">
+      <span aria-hidden="true">←</span> {t.caseStudy.back}
+    </a>
+
+    <header class="mt-8 mb-12">
+      <p class="text-primary-light font-mono mb-4">{frontmatter.company} · {frontmatter.period}</p>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-8">{frontmatter.title}</h1>
+      <dl class="grid gap-4 text-text-muted border-l-4 border-primary bg-primary/10 rounded-r-lg px-5 py-4">
+        <div>
+          <dt class="text-sm font-semibold text-text">{t.caseStudy.role}</dt>
+          <dd>{frontmatter.role}</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-text">{t.caseStudy.team}</dt>
+          <dd>{frontmatter.team}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="case-study text-text-muted text-lg leading-relaxed">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .case-study :global(h2) {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-top: 3.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .case-study :global(p) {
+    margin-bottom: 1.25rem;
+  }
+  .case-study :global(strong) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .case-study :global(ul) {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .case-study :global(li) {
+    margin-bottom: 0.75rem;
+  }
+  .case-study :global(li::marker) {
+    color: var(--color-primary-light);
+  }
+</style>

@@ -9,14 +9,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+// Absolute so the section links also work from pages other than the home page
+const home = homePath(lang);
 
 const links = [
-  { href: '#about', label: t.nav.about },
-  { href: '#professional-projects', label: t.nav.professionalProjects },
-  { href: '#personal-projects', label: t.nav.personalProjects },
-  { href: '#professional-experience', label: t.nav.experience },
-  { href: '#community', label: t.nav.community },
-  { href: '#contact', label: t.nav.contact },
+  { href: `${home}#about`, label: t.nav.about },
+  { href: `${home}#professional-projects`, label: t.nav.professionalProjects },
+  { href: `${home}#personal-projects`, label: t.nav.personalProjects },
+  { href: `${home}#professional-experience`, label: t.nav.experience },
+  { href: `${home}#community`, label: t.nav.community },
+  { href: `${home}#contact`, label: t.nav.contact },
 ];
 ---
 

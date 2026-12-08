@@ -32,6 +32,7 @@ function project(data: ProjectData) {
     tags: data.tags,
     links: data.links?.map((link) => ({ label: t.project[link.kind], url: link.url })),
     images: data.images?.map((src, i) => ({ src, alt: text.imageAlts![i] })),
+    caseStudy: data.caseStudy,
   };
 }
 

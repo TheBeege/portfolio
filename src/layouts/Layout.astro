@@ -12,6 +12,13 @@ interface Props {
   footerName: string;
   ogImage?: string;
   url?: string;
+  /** "article" for long-form pages such as case studies */
+  ogType?: 'website' | 'article';
+  /**
+   * Path of this page in each language that has it. Defaults to the home page.
+   * Pages that exist in only one language skip automatic language detection.
+   */
+  alternatePaths?: Partial<Record<Lang, string>>;
 }
 
 const {
@@ -21,13 +28,18 @@ const {
   footerName,
   ogImage = "/og-image.png",
   url = "https://portfolio.beege.works",
+  ogType = "website",
+  alternatePaths,
 } = Astro.props;
 
 const t = useTranslations(lang);
 const canonicalURL = new URL(Astro.url.pathname, url).href;
 const allLangs = Object.keys(languages) as Lang[];
-// Language-specific URLs for the home page, used for hreflang and the detection redirect
-const langPaths = Object.fromEntries(allLangs.map((code) => [code, homePath(code)]));
+// Language-specific URLs for this page, used for hreflang and the detection redirect
+const langPaths: Partial<Record<Lang, string>> =
+  alternatePaths ?? Object.fromEntries(allLangs.map((code) => [code, homePath(code)]));
+const pageLangs = allLangs.filter((code) => langPaths[code]);
+const detectLanguage = lang === defaultLang && pageLangs.length > 1;
 ---
 
 <!doctype html>
@@ -43,7 +55,7 @@ const langPaths = Object.fromEntries(allLangs.map((code) => [code, homePath(code
       site, Back/Forward, or reloads. An explicit choice made with the language switcher
       wins over the browser's language list.
     */}
-    {lang === defaultLang && (
+    {detectLanguage && (
       <script is:inline define:vars={{ storageKey: LANG_STORAGE_KEY, current: lang, langPaths }}>
         (function () {
           // Back/forward and reload revisit a page the visitor already saw; redirecting
@@ -84,19 +96,21 @@ const langPaths = Object.fromEntries(allLangs.map((code) => [code, homePath(code
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Alternate languages -->
-    {allLangs.map((code) => (
-      <link rel="alternate" hreflang={code} href={new URL(langPaths[code], url).href} />
+    {pageLangs.length > 1 && pageLangs.map((code) => (
+      <link rel="alternate" hreflang={code} href={new URL(langPaths[code]!, url).href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(langPaths[defaultLang], url).href} />
+    {pageLangs.length > 1 && langPaths[defaultLang] && (
+      <link rel="alternate" hreflang="x-default" href={new URL(langPaths[defaultLang], url).href} />
+    )}
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${url}${ogImage}`} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:locale" content={languages[lang].ogLocale} />
-    {allLangs.filter((code) => code !== lang).map((code) => (
+    {pageLangs.filter((code) => code !== lang).map((code) => (
       <meta property="og:locale:alternate" content={languages[code].ogLocale} />
     ))}
 
