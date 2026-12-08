@@ -199,7 +199,7 @@ const ko: HomeContent = {
     anvo: {
       title: '공동창업자 & CTO',
       org: 'Anvo, 서울',
-      period: '2025년 11월 – 현재 (2026년 8월까지 Arbor와 병행)',
+      period: '2025년 11월 – 2026년 11월 (1년, 2026년 8월까지 Arbor와 병행)',
       bullets: [
         'ReactJS, PHP, Laravel, Python, LangGraph, PostgreSQL, pgvector 기반의 의료기기 관리 플랫폼과 의료기기 수리용 AI 에이전트 개발. Claude Code를 활용한 반자율 에이전틱 개발 파이프라인 운용.',
         'ThinkPHP 기반 레거시 PHP 애플리케이션과 서비스가 종료된 중국 업체의 폐쇄형(proprietary) 외부 서비스를 Laravel로 마이그레이션.',
