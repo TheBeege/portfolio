@@ -42,10 +42,11 @@ const en: HomeContent = {
     },
     arbor: {
       title: 'Arbor',
+      companyContext: 'November 2025 – August 2026',
       roles: ['Co-founder', 'CTO'],
       teamSize: '3',
       description:
-        'A SaaS tool for leaders to visualize alignment between company goals and the work teams are actually doing, identify bottlenecks and risks, and manage workload capacity. Connects to project management tools (Jira, Linear, etc.) and surfaces where planned work drifts from strategic objectives, giving leaders real visibility without micromanaging. Designed with a bidirectional sync strategy to meet teams where they already work.',
+        'A SaaS tool I co-founded and built as CTO, for leaders to visualize alignment between company goals and the work teams are actually doing, identify bottlenecks and risks, and manage workload capacity. It connected to project management tools (Jira, Linear, etc.) and surfaced where planned work drifted from strategic objectives, giving leaders real visibility without micromanaging. I designed it with a bidirectional sync strategy to meet teams where they already work.',
       imageAlts: [
         "Arbor landing page with the headline 'The alignment layer your tools are missing.' and a strategy-to-execution hierarchy diagram",
         'Arbor hierarchical tree view with nested task cards showing priority levels and roll-up progress',
@@ -198,7 +199,7 @@ const en: HomeContent = {
     anvo: {
       title: 'Co-founder & CTO',
       org: 'Anvo, Seoul',
-      period: 'November 2025 – Present (concurrent with Arbor)',
+      period: 'November 2025 – November 2026 (1 year, concurrent with Arbor until August 2026)',
       bullets: [
         'Built medical device management platform and AI agent for medical device repair on ReactJS, PHP, Laravel, Python, LangGraph, PostgreSQL, and pgvector, using a semi-autonomous agentic development pipeline via Claude Code.',
         'Migrated legacy PHP application from ThinkPHP and defunct proprietary Chinese external services to Laravel.',

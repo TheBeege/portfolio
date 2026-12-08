@@ -43,10 +43,11 @@ const ko: HomeContent = {
     },
     arbor: {
       title: 'Arbor',
+      companyContext: '2025년 11월 – 2026년 8월',
       roles: ['공동창업자', 'CTO'],
       teamSize: '3명',
       description:
-        '리더가 회사 목표와 팀의 실제 업무 사이의 정렬 상태를 시각화하고, 병목과 리스크를 파악하며, 업무량을 관리할 수 있게 해 주는 SaaS 도구입니다. 프로젝트 관리 도구(Jira, Linear 등)와 연동해 계획된 업무가 전략 목표에서 벗어나는 지점을 드러내, 마이크로매니징 없이도 실질적인 가시성을 제공합니다. 팀이 이미 사용하는 도구 안에서 일할 수 있도록 양방향 동기화 전략으로 설계했습니다.',
+        '공동창업자 겸 CTO로 만든 SaaS 도구로, 리더가 회사 목표와 팀의 실제 업무 사이의 정렬 상태를 시각화하고, 병목과 리스크를 파악하며, 업무량을 관리할 수 있도록 했습니다. 프로젝트 관리 도구(Jira, Linear 등)와 연동해 계획된 업무가 전략 목표에서 벗어나는 지점을 드러내, 마이크로매니징 없이도 실질적인 가시성을 제공했습니다. 팀이 이미 사용하는 도구 안에서 일할 수 있도록 양방향 동기화 전략으로 설계했습니다.',
       imageAlts: [
         "'The alignment layer your tools are missing.'라는 헤드라인과 전략-실행 계층 다이어그램이 있는 Arbor 랜딩 페이지",
         '우선순위와 누적 진행률을 보여주는 중첩 작업 카드가 있는 Arbor 계층형 트리 뷰',
@@ -198,7 +199,7 @@ const ko: HomeContent = {
     anvo: {
       title: '공동창업자 & CTO',
       org: 'Anvo, 서울',
-      period: '2025년 11월 – 현재 (Arbor와 병행)',
+      period: '2025년 11월 – 2026년 11월 (1년, 2026년 8월까지 Arbor와 병행)',
       bullets: [
         'ReactJS, PHP, Laravel, Python, LangGraph, PostgreSQL, pgvector 기반의 의료기기 관리 플랫폼과 의료기기 수리용 AI 에이전트 개발. Claude Code를 활용한 반자율 에이전틱 개발 파이프라인 운용.',
         'ThinkPHP 기반 레거시 PHP 애플리케이션과 서비스가 종료된 중국 업체의 폐쇄형(proprietary) 외부 서비스를 Laravel로 마이그레이션.',
