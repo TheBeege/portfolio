@@ -47,12 +47,12 @@ const en: HomeContent = {
       teamSize: '6',
       results: [
         '300 TPS sustained in production',
-        'Petabytes of training and validation data in one place for the first time',
+        'Petabytes of radiology training and validation data in one place for the first time',
         'Terabytes of duplicate data found and removed',
         'Hired and led the 6-person product team behind it: PMs, a program manager, designers, and QA',
       ],
       description:
-        "The first system to bring Lunit's DICOM metadata, file references, and clinical study data together for annotation and ML training. I proposed it, led product management, and shipped manufacturer aliasing, acquisition project tracking, and versioned ML splits for EU AI Act reproducibility.",
+        "The first system to bring the DICOM metadata, file references, and clinical study data for Lunit's radiology (cancer screening) products together for annotation and ML training. I proposed it, led product management, and shipped manufacturer aliasing, acquisition project tracking, and versioned ML splits for EU AI Act reproducibility.",
     },
     'lunit-annotation': {
       title: 'Radiology & Pathology Annotation Tools',
