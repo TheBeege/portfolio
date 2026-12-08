@@ -11,79 +11,142 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const links = [
-  { href: '#about', label: t.nav.about },
-  { href: '#professional-projects', label: t.nav.professionalProjects },
-  { href: '#personal-projects', label: t.nav.personalProjects },
-  { href: '#professional-experience', label: t.nav.experience },
-  { href: '#community', label: t.nav.community },
-  { href: '#contact', label: t.nav.contact },
+  { id: 'about', label: t.nav.about },
+  { id: 'professional-projects', label: t.nav.professionalProjects },
+  { id: 'personal-projects', label: t.nav.personalProjects },
+  { id: 'professional-experience', label: t.nav.experience },
+  { id: 'community', label: t.nav.community },
+  { id: 'contact', label: t.nav.contact },
 ];
 ---
 
-<nav data-open-label={t.openMenu} data-close-label={t.closeMenu} class="fixed top-0 w-full bg-surface/80 backdrop-blur-md border-b border-white/10 z-50">
-  <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+<nav id="site-nav" aria-label={t.sectionsNav} class="fixed top-0 w-full bg-surface/80 backdrop-blur-md border-b border-white/10 z-50">
+  <div class="max-w-5xl mx-auto px-6 py-2 lg:py-4 flex justify-between items-center">
     <a href={homePath(lang)} class="text-lg font-bold hover:text-primary-light transition-colors">BB<span class="sr-only"> – {t.homeLabel}</span></a>
 
     <div class="flex items-center gap-4 lg:gap-6">
       <!-- Desktop nav -->
       <div class="hidden lg:flex gap-6 text-sm text-text-muted whitespace-nowrap">
         {links.map((link) => (
-          <a href={link.href} class="hover:text-text transition-colors">{link.label}</a>
+          <a href={`#${link.id}`} data-section-link={link.id} class="hover:text-text transition-colors aria-[current=true]:text-text">{link.label}</a>
         ))}
       </div>
 
       <div class="lg:border-l lg:border-white/10 lg:pl-6">
         <LanguageSwitcher lang={lang} />
       </div>
-
-      <!-- Hamburger button -->
-      <button id="menu-toggle" class="lg:hidden p-2 text-text-muted hover:text-text transition-colors" aria-label={t.openMenu} aria-expanded="false" aria-controls="mobile-menu">
-        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
     </div>
   </div>
 
-  <!-- Mobile drawer -->
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-surface/95 backdrop-blur-md">
-    <div class="flex flex-col px-6 py-4 gap-4 text-text-muted">
+  <!-- Mobile: horizontally scrollable section tabs that follow the scroll position -->
+  <div class="lg:hidden relative">
+    <div id="section-tabs" class="section-tabs flex overflow-x-auto px-3">
       {links.map((link) => (
-        <a href={link.href} class="hover:text-text transition-colors py-2">{link.label}</a>
+        <a
+          href={`#${link.id}`}
+          data-section-link={link.id}
+          class="shrink-0 whitespace-nowrap px-3 py-2.5 text-sm text-text-muted border-b-2 border-transparent transition-colors aria-[current=true]:text-text aria-[current=true]:font-medium aria-[current=true]:border-primary-light"
+        >{link.label}</a>
       ))}
     </div>
+    <!-- Edge fade hints that the row scrolls sideways -->
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface to-transparent" aria-hidden="true"></div>
   </div>
 </nav>
 
+<style is:global>
+  /* Land section headings just below the fixed nav when jumping to them */
+  html {
+    scroll-padding-top: 3.5rem;
+  }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 1rem;
+    }
+  }
+</style>
+
+<style>
+  .section-tabs {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .section-tabs::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
 <script>
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const menuIcon = document.getElementById('menu-icon');
-  const closeIcon = document.getElementById('close-icon');
+  const nav = document.getElementById('site-nav');
+  const tabBar = document.getElementById('section-tabs');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-link]'));
+  const ids = [...new Set(links.map((link) => link.dataset.sectionLink!))];
+  const sections = ids
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  toggle?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    menuIcon?.classList.toggle('hidden');
-    closeIcon?.classList.toggle('hidden');
-    toggle.setAttribute('aria-expanded', String(!isOpen));
-    const nav = toggle.closest('nav');
-    const label = isOpen ? nav?.dataset.openLabel : nav?.dataset.closeLabel;
-    if (label) toggle.setAttribute('aria-label', label);
-  });
+  let current: string | null = null;
+  // While a tapped link's smooth scroll is running, keep its tab highlighted
+  // instead of flickering through every section on the way there.
+  let lockedUntil = 0;
 
-  // Close menu when a link is clicked
-  menu?.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      menu?.classList.add('hidden');
-      menuIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-      toggle?.setAttribute('aria-expanded', 'false');
-      const openLabel = toggle?.closest('nav')?.dataset.openLabel;
-      if (openLabel) toggle?.setAttribute('aria-label', openLabel);
+  function centerTab(id: string | null, smooth: boolean) {
+    if (!tabBar || tabBar.offsetParent === null) return; // hidden on desktop
+    const tab = tabBar.querySelector<HTMLElement>(`[data-section-link="${id}"]`);
+    const left = tab ? tab.offsetLeft - (tabBar.clientWidth - tab.offsetWidth) / 2 : 0;
+    tabBar.scrollTo({ left, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+  }
+
+  function setActive(id: string | null, smooth = true) {
+    if (id === current) return;
+    current = id;
+    for (const link of links) {
+      if (link.dataset.sectionLink === id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    centerTab(id, smooth);
+  }
+
+  function sectionInView(): string | null {
+    const doc = document.documentElement;
+    // At the very bottom, the last section wins even if it is too short to reach the line
+    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+      return sections.at(-1)?.id ?? null;
+    }
+    const line = (nav?.offsetHeight ?? 0) + window.innerHeight * 0.25;
+    let active: string | null = null;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) active = section.id;
+    }
+    return active;
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (Date.now() < lockedUntil) return;
+      setActive(sectionInView());
     });
+  }
+
+  for (const link of links) {
+    link.addEventListener('click', () => {
+      setActive(link.dataset.sectionLink!);
+      lockedUntil = Date.now() + 1200;
+    });
+  }
+
+  // Release the lock as soon as the smooth scroll finishes, where supported
+  window.addEventListener('scrollend', () => {
+    lockedUntil = 0;
+    setActive(sectionInView());
   });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => centerTab(current, false));
+
+  setActive(sectionInView(), false);
 </script>

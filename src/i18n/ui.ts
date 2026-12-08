@@ -5,8 +5,7 @@ const en = {
   skipToContent: 'Skip to main content',
   opensInNewTab: '(opens in new tab)',
   homeLabel: 'Home',
-  openMenu: 'Open menu',
-  closeMenu: 'Close menu',
+  sectionsNav: 'Page sections',
   switchLanguage: 'Language',
   nav: {
     about: 'About',
@@ -36,8 +35,7 @@ const ko: UIStrings = {
   skipToContent: '본문으로 건너뛰기',
   opensInNewTab: '(새 탭에서 열림)',
   homeLabel: '홈',
-  openMenu: '메뉴 열기',
-  closeMenu: '메뉴 닫기',
+  sectionsNav: '페이지 섹션',
   switchLanguage: '언어',
   nav: {
     about: '소개',
