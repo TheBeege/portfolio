@@ -101,6 +101,21 @@ const en: HomeContent = {
         'Arbor team settings page showing member management and API key configuration',
       ],
     },
+    'dolmen-spot': {
+      title: 'Dolmen Spot',
+      results: [
+        'Live at dolmen.spot, with all 6 kindreds and 9 classes and every stat calculated for you',
+        '636 unit tests plus browser and WCAG 2.1 AA accessibility tests on every pull request',
+        'Printable PDF character sheet that handles Korean, Japanese, and Chinese text',
+      ],
+      description:
+        'A free character sheet web app for the Dolmenwood tabletop RPG. Players build a character, and the app works out armor class, saves, XP, and spell slots, then tracks inventory, a journal stamped with date and map hex, the NPCs they meet, and exploration on a hex map. Characters live in the browser with optional Google Drive or OneDrive cloud save, so there is no backend to run.',
+      imageAlts: [
+        'Dolmen Spot character tab for a level 12 Human Magician, with kindred, class, alignment, moon sign, and an XP modifier worked out automatically',
+        'Dolmen Spot hex map of Dolmenwood with woods and open hexes, place markers, ley lines, and the party location highlighted',
+        'Dolmen Spot journal with entries stamped by in-game date and map hex, a text search, and a filter by hex',
+      ],
+    },
     meddaas: {
       title: 'MedDaaS',
       description:

@@ -50,6 +50,15 @@ export const professionalProjects = [
 
 export const personalProjects = [
   {
+    id: 'dolmen-spot',
+    links: [
+      { kind: 'live', url: 'https://www.dolmen.spot' },
+      { kind: 'github', url: 'https://github.com/TheBeege/dolmen-spot' },
+    ],
+    images: ['/projects/dolmen-spot/1.png', '/projects/dolmen-spot/2.png', '/projects/dolmen-spot/3.png'],
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Playwright'],
+  },
+  {
     id: 'meddaas',
     links: [
       { kind: 'live', url: 'https://meddaas.beege.works' },

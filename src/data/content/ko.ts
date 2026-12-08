@@ -102,6 +102,21 @@ const ko: HomeContent = {
         '멤버 관리와 API 키 설정을 보여주는 Arbor 팀 설정 페이지',
       ],
     },
+    'dolmen-spot': {
+      title: 'Dolmen Spot',
+      results: [
+        'dolmen.spot에서 서비스 중, 6개 종족과 9개 클래스를 모두 지원하고 모든 능력치를 자동 계산',
+        '모든 풀 리퀘스트마다 단위 테스트 636개와 브라우저·WCAG 2.1 AA 접근성 테스트 실행',
+        '한국어, 일본어, 중국어 텍스트까지 지원하는 인쇄용 PDF 캐릭터 시트',
+      ],
+      description:
+        'Dolmenwood 테이블탑 RPG를 위한 무료 캐릭터 시트 웹 앱입니다. 플레이어가 캐릭터를 만들면 앱이 방어도, 내성, 경험치, 주문 슬롯을 계산하고, 소지품, 게임 내 날짜와 지도 헥스가 기록되는 일지, 만난 NPC, 헥스 지도 탐험까지 관리합니다. 캐릭터는 브라우저에 저장되며 Google Drive나 OneDrive 클라우드 저장도 선택할 수 있어 운영할 백엔드가 필요 없습니다.',
+      imageAlts: [
+        '종족, 클래스, 성향, 달 별자리와 자동 계산된 경험치 보정이 표시된 12레벨 인간 마법사의 Dolmen Spot 캐릭터 탭',
+        '숲과 평지 헥스, 장소 마커, 레이 라인, 파티 위치가 강조 표시된 Dolmen Spot의 Dolmenwood 헥스 지도',
+        '게임 내 날짜와 지도 헥스가 기록된 항목, 텍스트 검색, 헥스 필터가 있는 Dolmen Spot 일지',
+      ],
+    },
     meddaas: {
       title: 'MedDaaS',
       description:
