@@ -94,7 +94,7 @@ const en: HomeContent = {
         'Interviewed more than a dozen potential customers to shape the product',
       ],
       description:
-        "A SaaS tool that shows leaders how their teams' actual work lines up with company goals, so they can spot drift, bottlenecks, and overloaded teams without micromanaging. It syncs both ways with Jira and Linear, and its MCP server lets AI assistants work with it directly.",
+        "A SaaS tool that showed leaders how their teams' actual work lined up with company goals, so they could spot drift, bottlenecks, and overloaded teams without micromanaging. It synced both ways with Jira and Linear, and its MCP server let AI assistants work with it directly.",
       imageAlts: [
         "Arbor landing page with the headline 'The alignment layer your tools are missing.' and a strategy-to-execution hierarchy diagram",
         'Arbor hierarchical tree view with nested task cards showing priority levels and roll-up progress',
@@ -117,7 +117,7 @@ const en: HomeContent = {
     anvo: {
       title: 'Co-founder & CTO',
       org: 'Anvo, Seoul',
-      period: 'November 2025 – Present (concurrent with Arbor)',
+      period: 'November 2025 – November 2026 (1 year, concurrent with Arbor until August 2026)',
       bullets: [
         'Built medical device management platform and AI agent for medical device repair on ReactJS, PHP, Laravel, Python, LangGraph, PostgreSQL, and pgvector, using a semi-autonomous agentic development pipeline via Claude Code.',
         'Migrated legacy PHP application from ThinkPHP and defunct proprietary Chinese external services to Laravel.',

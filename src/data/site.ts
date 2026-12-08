@@ -5,7 +5,7 @@
  */
 
 export const RESUME_URL =
-  'https://docs.google.com/document/d/1JfpCW-rgDlxkCKuHGg8_kJIpEeM0M-q7cFDbakq9uo8/edit?tab=t.0';
+  'https://docs.google.com/document/d/1JfpCW-rgDlxkCKuHGg8_kJIpEeM0M-q7cFDbakq9uo8/preview';
 
 export interface ProjectData {
   id: string;

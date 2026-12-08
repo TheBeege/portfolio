@@ -95,7 +95,7 @@ const ko: HomeContent = {
         '잠재 고객 십수 명을 인터뷰해 제품 방향 설정',
       ],
       description:
-        '팀의 실제 업무가 회사 목표와 얼마나 맞물려 있는지 리더에게 보여 주는 SaaS 도구로, 마이크로매니징 없이도 목표 이탈, 병목, 업무 과부하를 파악할 수 있습니다. Jira, Linear와 양방향으로 동기화하며, MCP 서버를 통해 AI 어시스턴트와 바로 연동됩니다.',
+        '팀의 실제 업무가 회사 목표와 얼마나 맞물려 있는지 리더에게 보여 주는 SaaS 도구로, 마이크로매니징 없이도 목표 이탈, 병목, 업무 과부하를 파악할 수 있도록 했습니다. Jira, Linear와 양방향으로 동기화했으며, MCP 서버를 통해 AI 어시스턴트와 바로 연동되었습니다.',
       imageAlts: [
         "'The alignment layer your tools are missing.'라는 헤드라인과 전략-실행 계층 다이어그램이 있는 Arbor 랜딩 페이지",
         '우선순위와 누적 진행률을 보여주는 중첩 작업 카드가 있는 Arbor 계층형 트리 뷰',
@@ -118,7 +118,7 @@ const ko: HomeContent = {
     anvo: {
       title: '공동창업자 & CTO',
       org: 'Anvo, 서울',
-      period: '2025년 11월 – 현재 (Arbor와 병행)',
+      period: '2025년 11월 – 2026년 11월 (1년, 2026년 8월까지 Arbor와 병행)',
       bullets: [
         'ReactJS, PHP, Laravel, Python, LangGraph, PostgreSQL, pgvector 기반의 의료기기 관리 플랫폼과 의료기기 수리용 AI 에이전트 개발. Claude Code를 활용한 반자율 에이전틱 개발 파이프라인 운용.',
         'ThinkPHP 기반 레거시 PHP 애플리케이션과 서비스가 종료된 중국 업체의 폐쇄형(proprietary) 외부 서비스를 Laravel로 마이그레이션.',
