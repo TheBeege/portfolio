@@ -69,6 +69,7 @@ const en: HomeContent = {
     },
     anvo: {
       title: 'Anvo',
+      companyContext: 'November 2025 – November 2026',
       roles: ['Co-founder', 'CTO'],
       teamSize: '2',
       results: [

@@ -70,6 +70,7 @@ const ko: HomeContent = {
     },
     anvo: {
       title: 'Anvo',
+      companyContext: '2025년 11월 – 2026년 11월',
       roles: ['공동창업자', 'CTO'],
       teamSize: '2명',
       results: [
