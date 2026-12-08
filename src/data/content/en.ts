@@ -28,12 +28,56 @@ const en: HomeContent = {
   },
 
   projects: {
+    'lunit-pipeline': {
+      title: 'Data Pipeline Platform',
+      company: 'Lunit',
+      roles: ['Creator', 'Project Manager'],
+      teamSize: '6 data engineers',
+      results: [
+        'Cut one bulk inference job from 2 months to under 24 hours',
+        'Routinely processed hundreds of terabytes of medical images on spot instances',
+      ],
+      description:
+        "A massively concurrent pipeline for ingesting medical images, preparing annotation datasets, and running bulk inference with Lunit's AI models. I came up with the idea, built the proof of concept in Prefect, and handed it off to a team of six data engineers.",
+    },
+    'lunit-dms': {
+      title: 'Data Management System',
+      company: 'Lunit',
+      roles: ['Product Manager', 'Team Lead'],
+      teamSize: '6',
+      results: [
+        '300 TPS sustained in production',
+        'Petabytes of radiology training and validation data in one place for the first time',
+        'Terabytes of duplicate data found and removed',
+        'Hired and led the 6-person product team behind it: PMs, a program manager, designers, and QA',
+      ],
+      description:
+        "The first system to bring the DICOM metadata, file references, and clinical study data for Lunit's radiology (cancer screening) products together for annotation and ML training. I proposed it, led product management, and shipped manufacturer aliasing, acquisition project tracking, and versioned ML splits for EU AI Act reproducibility.",
+    },
+    'lunit-annotation': {
+      title: 'Radiology & Pathology Annotation Tools',
+      company: 'Lunit',
+      roles: ['Product Manager', 'Engineering Manager'],
+      teamSize: '6–7',
+      results: [
+        'Customer feedback: “This is the smoothest annotation has ever gone.”',
+        'Grew the team with 4 engineering hires, including backend and MLOps leads',
+        'Opened annotation to outside contractors so labeling could scale past the internal team',
+      ],
+      description:
+        "Internal tools that radiologists and oncologists use to label images for Lunit's cancer detection AI: chest X-rays, mammograms, and breast tomosynthesis on the radiology side, and gigapixel pathology slides on the oncology side. I took over as product and engineering manager and added 2.5D tomosynthesis support, current-prior comparison, a reviewer feedback system, and an API for ML researchers.",
+    },
     anvo: {
       title: 'Anvo',
+      companyContext: 'November 2025 – November 2026',
       roles: ['Co-founder', 'CTO'],
       teamSize: '2',
+      results: [
+        'Patent pending (10-2026-0183554) for graph RAG built for medical device repair',
+        'Moved a legacy ThinkPHP app off defunct Chinese services and onto Laravel',
+      ],
       description:
-        'A web app for assisting medical imaging device technicians in China. Designed to run models like Qwen on local infrastructure or with remote models like Claude. Uses agent tools to lookup repair guidance documentation via RAG and web search. Also includes a medical device management platform that tracks hospital equipment and service orders through a multi-step repair workflow, with hospital sign-off and a documented service history to support regulatory compliance.',
+        'An AI repair assistant and device management platform for medical imaging technicians in China. The agent finds repair guidance through RAG and web search, and runs on local models like Qwen or hosted models like Claude. The platform tracks equipment and service orders through a multi-step repair workflow with hospital sign-off, keeping the service history regulators ask for.',
       imageAlts: [
         "Anvo landing page with the headline 'The Intelligent Era of Medical Device Repair'",
         'Anvo chat diagnosing white dots on a Philips EPIQ 4 ultrasound screen with step-by-step troubleshooting',
@@ -45,102 +89,17 @@ const en: HomeContent = {
       companyContext: 'November 2025 – August 2026',
       roles: ['Co-founder', 'CTO'],
       teamSize: '3',
+      results: [
+        'Built a team of 3 and secured 2 alpha customers',
+        'Interviewed more than a dozen potential customers to shape the product',
+      ],
       description:
-        'A SaaS tool I co-founded and built as CTO, for leaders to visualize alignment between company goals and the work teams are actually doing, identify bottlenecks and risks, and manage workload capacity. It connected to project management tools (Jira, Linear, etc.) and surfaced where planned work drifted from strategic objectives, giving leaders real visibility without micromanaging. I designed it with a bidirectional sync strategy to meet teams where they already work.',
+        "A SaaS tool that showed leaders how their teams' actual work lined up with company goals, so they could spot drift, bottlenecks, and overloaded teams without micromanaging. It synced both ways with Jira and Linear, and its MCP server let AI assistants work with it directly.",
       imageAlts: [
         "Arbor landing page with the headline 'The alignment layer your tools are missing.' and a strategy-to-execution hierarchy diagram",
         'Arbor hierarchical tree view with nested task cards showing priority levels and roll-up progress',
         'Arbor team settings page showing member management and API key configuration',
       ],
-    },
-    'lunit-dms': {
-      title: 'Data Management System',
-      company: 'Lunit',
-      roles: ['Product Manager', 'Project Manager'],
-      teamSize: '6',
-      highlight: '300 TPS sustained in production',
-      description:
-        'Centralized system for organizing DICOM metadata, file references, and clinical study data: the first successful effort to get all the data in one place for annotation and ML training. Ideated the original system and led product management, delivering features including manufacturer aliasing, acquisition project tracking, and versioned ML splits for EU AI Act reproducibility. Centralized ingestion also uncovered and resolved data quality and duplication issues.',
-    },
-    'lunit-pipeline': {
-      title: 'Data Pipeline Platform',
-      company: 'Lunit',
-      roles: ['Project Manager'],
-      teamSize: '6 data engineers',
-      highlight: 'Reduced one inference task from 2 months to under 24 hours',
-      description:
-        'Massively concurrent pipeline for ingesting medical imaging data, preparing annotation datasets, and running bulk inference with in-house AI models. Conceived the original idea and built the proof of concept using Prefect before handing off to the team. Routinely processed hundreds of terabytes using spot instances and tuned autoscaling.',
-    },
-    'lunit-oncology': {
-      title: 'Oncology Annotation Tool',
-      company: 'Lunit',
-      roles: ['Product Manager', 'Project Manager', 'DevOps Engineer', 'Engineering Manager'],
-      teamSize: '7',
-      description:
-        'Internal tool for oncologists to label pathology whole slide images for cancer detection AI training, supporting distinct annotation modes (painting tissue areas, designating points, drawing cell contours, and sub-cellular labeling) on deeply zoomable WSIs. External contractor access with manager permissions enabled Lunit to scale annotation beyond its internal team.',
-    },
-    'lunit-radiology': {
-      title: 'Radiology Annotation Tool',
-      company: 'Lunit',
-      roles: ['Product Manager', 'Project Manager', 'DevOps Engineer', 'Backend Engineer', 'Engineering Manager'],
-      teamSize: '6',
-      highlight: '“This is the smoothest annotation has ever gone.”',
-      description:
-        'Internal tool for radiologists to label medical images across chest X-rays, mammograms, and digital breast tomosynthesis, with queue-based and pool-based assignment and keyboard-shortcut-driven annotation. Took over as product manager and engineering manager. Introduced DBT modality support, multi-window current-prior comparison, cross-image annotation grouping, a reviewer feedback system, and an ML researcher API.',
-    },
-    'posicube-c2': {
-      title: 'Command and Control System',
-      company: 'Posicube',
-      companyContext: 'Small startup (9–20 employees)',
-      roles: ['Backend Engineer', 'Engineering Manager'],
-      description:
-        'Remote management system for monitoring and controlling edge devices deployed at client sites. Built WebSocket-over-TLS communication between central and edge nodes, with relay node support for client network segmentation. All remote functions explicitly defined to pass security audits.',
-    },
-    'posicube-robi': {
-      title: 'Robi Backend (now robi T)',
-      company: 'Posicube',
-      companyContext: 'Small startup (9–20 employees)',
-      roles: ['Backend Engineer', 'Engineering Manager'],
-      description:
-        'Backend for Robi, an AI-powered phone receptionist that routes callers to appropriate departments via Google Dialogflow for speech recognition, intent detection, and TTS. Architected the backend as a monorepo of six microservices controlled by feature flags.',
-    },
-    'sk-car-rental': {
-      title: 'Car Rental Service',
-      company: 'SK TechX (SK Telecom)',
-      roles: ['Backend Engineer'],
-      description:
-        'Service enabling users to reserve and autonomously access rental cars without human intervention. Developed backend reservation and vehicle access APIs as part of an 8-service Spring Boot platform.',
-    },
-    'riot-network-impact': {
-      title: 'Network Player Impact Report',
-      company: 'Riot Games',
-      roles: ['Data Analyst'],
-      highlight:
-        'Wired players showed a statistically significant 1% win-rate increase after normalizing for all identifiable factors',
-      description:
-        'Team analysis examining whether League of Legends players had a meaningful win-rate change on wired vs. wireless connections. Contributed by querying petabytes of game and infrastructure data from Hadoop Hive; statistical analysis led by teammate. Findings delivered via Tableau dashboards.',
-    },
-    'riot-monitoring': {
-      title: 'Near Real-Time Service Monitoring',
-      company: 'Riot Games',
-      roles: ['Data Engineer'],
-      description:
-        'Minute-resolution metrics collection system feeding game server health data to the Network Operations Center. Built collectors for server availability, login queue size, and concurrent players across global infrastructure.',
-    },
-    'asurion-splunk': {
-      title: 'Splunk Expansion',
-      company: 'Asurion',
-      roles: ['Monitoring Engineer'],
-      highlight: 'Reduced incident isolation time by 80%',
-      description:
-        'Expanded Splunk from an unmaintained audit tool into a core component of company-wide monitoring. Deployed across all infrastructure and worked with Splunk professional services to build operational dashboards.',
-    },
-    'asurion-etl': {
-      title: 'ETL Operations',
-      company: 'Asurion',
-      roles: ['ETL Operations Engineer'],
-      description:
-        'Administered and developed a homebrewed SSIS-based ETL framework running 600+ active jobs for insurance claims processing. Managed critical workflows for customer data acquisition, claims, and fulfillment. Built a knowledge management system and helped manage an offshore team in India.',
     },
     meddaas: {
       title: 'MedDaaS',
@@ -151,47 +110,6 @@ const en: HomeContent = {
         'MedDaaS reporting interface showing a chest X-ray with brightness and contrast controls alongside a report text editor',
         'MedDaaS detailed feedback page with scoring breakdown for similarity, completeness, accuracy, and terminology',
       ],
-    },
-    'monster-brawl': {
-      title: 'Monster Brawl',
-      description:
-        'Turn-based battle game where players would pit classic monsters against each other. Included account management, matchmaking, gameplay, and stats. Never released.',
-    },
-  },
-
-  otherContributions: {
-    title: 'Other Contributions',
-    entries: {
-      'pubg-wordpress': {
-        title: 'WordPress Deployment',
-        company: 'PUBG',
-        role: 'DevOps',
-        summary: 'Deployed WordPress on AWS via Terraform to replace the company home page.',
-      },
-      'asurion-nagios': {
-        title: 'Nagios Expansion',
-        company: 'Asurion Mobile Apps',
-        role: 'Monitoring',
-        summary: 'Expanded Nagios metrics and refined alerting to reduce noise.',
-      },
-      'asurion-splunk-deployment': {
-        title: 'Splunk Deployment',
-        company: 'Asurion Mobile Apps',
-        role: 'Monitoring',
-        summary: 'Green-field Splunk deployment with log aggregation, metric extraction, and dashboards.',
-      },
-      'asurion-build-system': {
-        title: 'Build System Prototype',
-        company: 'Asurion Mobile Apps',
-        role: 'Monitoring',
-        summary: 'Prototyped build system migration from legacy Perl to Ruby on Rails; deployed after departure.',
-      },
-      'asurion-single-pane': {
-        title: 'Single Pane of Glass',
-        company: 'Asurion',
-        role: 'Monitoring',
-        summary: 'Deployed CA Spectrum and CA eHealth to overhaul the NOC with CA professional services.',
-      },
     },
   },
 
@@ -299,6 +217,7 @@ const en: HomeContent = {
         'Developed and maintained near-real-time, international data collection systems at minute-resolution for over 100 metrics using Bash, Python, and Go.',
         'Experimented with Kafka, Elasticsearch, Kibana, and Timelion for collecting and visualizing network data.',
         'Created Tableau reports on client network performance, game server capacity, NOC KPIs, and other game health metrics, using data in Hadoop Hive from millions of players across the globe.',
+        'Pulled petabyte-scale game and network data from Hadoop Hive for a team study that found wired players had a statistically significant 1% higher win rate after controlling for other factors.',
         'Developed a player impact REST API in Go, deployed on Docker, exposing abnormal metric values around the player experience.',
         'Automated over 400 requests and generation of promo codes by creating a PHP web app.',
         'Designed and taught Python basics class to NOC Technicians.',
@@ -310,7 +229,7 @@ const en: HomeContent = {
       period: 'November 2012 – June 2015 (2 years, 7 months, part-time)',
       bullets: [
         'Co-designed asynchronous, competitive, multi-platform mobile game.',
-        'Created game client in Lua/CoronaSDK and Python-based game server using Twisted Matrix.',
+        'Built the Lua/CoronaSDK client and Python (Twisted Matrix) game server for Monster Brawl, a turn-based monster battle game with accounts, matchmaking, and stats. Never released.',
       ],
     },
     asurion: {
@@ -318,8 +237,10 @@ const en: HomeContent = {
       org: 'Asurion, Nashville, TN → San Francisco, CA',
       period: 'August 2010 – October 2013 (3 years)',
       bullets: [
-        'Implemented distributed Splunk infrastructure from the ground up. Reduced incident isolation time by 80%.',
-        'Administered homebrewed SSIS-based ETL framework of 600+ active jobs.',
+        'Turned Splunk from an unmaintained audit tool into the core of company-wide monitoring, building distributed infrastructure from the ground up with Splunk professional services. Reduced incident isolation time by 80%.',
+        'Administered and developed a homebrewed SSIS-based ETL framework of 600+ active jobs for insurance claims, and helped manage an offshore team in India.',
+        'Overhauled the NOC with CA Spectrum and CA eHealth alongside CA professional services.',
+        'At Asurion Mobile Apps, deployed Splunk from scratch, tuned Nagios alerting to cut noise, and prototyped a Ruby on Rails replacement for a legacy Perl build system (adopted after I left).',
       ],
     },
   },
