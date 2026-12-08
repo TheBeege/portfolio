@@ -13,7 +13,11 @@ export interface ProjectData {
   links?: readonly { kind: 'live' | 'github'; url: string }[];
   /** Screenshot paths under public/; alt text comes from the language files */
   images?: readonly string[];
+  /** Path of a case study page about this project */
+  caseStudy?: string;
 }
+
+export const LUNIT_CASE_STUDY = '/case-studies/lunit-data-management/';
 
 /** Ordered strongest story first. Older work lives in the experience timeline. */
 export const professionalProjects = [
@@ -23,6 +27,7 @@ export const professionalProjects = [
   },
   {
     id: 'lunit-dms',
+    caseStudy: LUNIT_CASE_STUDY,
     tags: ['Python', 'PostgreSQL', 'DICOM', 'GCP', 'Kubernetes'],
   },
   {

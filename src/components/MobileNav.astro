@@ -9,6 +9,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+// Absolute so the section links also work from pages other than the home page
+const home = homePath(lang);
 
 const links = [
   { id: 'about', label: t.nav.about },
@@ -28,7 +30,7 @@ const links = [
       <!-- Desktop nav -->
       <div class="hidden lg:flex gap-6 text-sm text-text-muted whitespace-nowrap">
         {links.map((link) => (
-          <a href={`#${link.id}`} data-section-link={link.id} class="hover:text-text transition-colors aria-[current=true]:text-text">{link.label}</a>
+          <a href={`${home}#${link.id}`} data-section-link={link.id} class="hover:text-text transition-colors aria-[current=true]:text-text">{link.label}</a>
         ))}
       </div>
 
@@ -43,7 +45,7 @@ const links = [
     <div id="section-tabs" class="section-tabs flex overflow-x-auto px-3">
       {links.map((link) => (
         <a
-          href={`#${link.id}`}
+          href={`${home}#${link.id}`}
           data-section-link={link.id}
           class="shrink-0 whitespace-nowrap px-3 py-2.5 text-sm text-text-muted border-b-2 border-transparent transition-colors aria-[current=true]:text-text aria-[current=true]:font-medium aria-[current=true]:border-primary-light"
         >{link.label}</a>

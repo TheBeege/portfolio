@@ -22,6 +22,12 @@ const en = {
     github: 'GitHub',
     screenshotComingSoon: 'Screenshot coming soon',
     viewFullSize: 'View full size',
+    caseStudy: 'Read the case study',
+  },
+  caseStudy: {
+    back: 'Back to projects',
+    role: 'Role',
+    team: 'Team',
   },
   lightbox: {
     label: 'Full-size screenshot',
@@ -52,6 +58,12 @@ const ko: UIStrings = {
     github: 'GitHub',
     screenshotComingSoon: '스크린샷 준비 중',
     viewFullSize: '크게 보기',
+    caseStudy: '케이스 스터디 읽기 (영문)',
+  },
+  caseStudy: {
+    back: '프로젝트로 돌아가기',
+    role: '역할',
+    team: '팀',
   },
   lightbox: {
     label: '원본 크기 스크린샷',
