@@ -1,4 +1,4 @@
-import type { ContributionId, ExperienceId, ProjectId } from '../site';
+import type { ExperienceId, ProjectId } from '../site';
 
 export interface ProjectText {
   title: string;
@@ -6,7 +6,8 @@ export interface ProjectText {
   companyContext?: string;
   roles?: string[];
   teamSize?: string;
-  highlight?: string;
+  /** Measurable outcomes, shown first on the card */
+  results?: string[];
   description: string;
   /** Alt text for each screenshot, in the same order as the images in site.ts */
   imageAlts?: string[];
@@ -46,10 +47,6 @@ export interface HomeContent {
     paragraphs: string[];
   };
   projects: Record<ProjectId, ProjectText>;
-  otherContributions: {
-    title: string;
-    entries: Record<ContributionId, { title: string; company: string; role: string; summary: string }>;
-  };
   experience: Record<ExperienceId, ExperienceText>;
   education: {
     degree: string;

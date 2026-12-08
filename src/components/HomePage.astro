@@ -4,11 +4,10 @@ import profileImage from '../assets/profile.png';
 import Layout from '../layouts/Layout.astro';
 import Section from './Section.astro';
 import ProjectCard from './ProjectCard.astro';
-import OtherContributions from './OtherContributions.astro';
 import type { Lang } from '../i18n/config';
 import { useTranslations } from '../i18n/ui';
 import { content } from '../data/content';
-import { experience, otherContributions, personalProjects, professionalProjects, RESUME_URL, type ProjectData } from '../data/site';
+import { experience, personalProjects, professionalProjects, RESUME_URL, type ProjectData } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -36,10 +35,6 @@ function project(data: ProjectData) {
   };
 }
 
-const contributions = otherContributions.map((entry) => ({
-  ...c.otherContributions.entries[entry.id],
-  tags: entry.tags,
-}));
 ---
 
 <Layout lang={lang} title={c.meta.title} description={c.meta.description} footerName={c.footerName}>
@@ -94,8 +89,6 @@ const contributions = otherContributions.map((entry) => ({
           </ProjectCard>
         );
       })}
-
-      <OtherContributions title={c.otherContributions.title} entries={contributions} />
     </div>
   </Section>
 

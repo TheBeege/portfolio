@@ -12,14 +12,14 @@ interface Props {
   tags: readonly string[];
   links?: { label: string; url: string }[];
   images?: { src: string; alt: string }[];
-  highlight?: string;
+  results?: string[];
   teamSize?: string;
   companyContext?: string;
   /** Path of a case study page about this project */
   caseStudy?: string;
 }
 
-const { lang, title, company, roles, tags, links, images, highlight, teamSize, companyContext, caseStudy } = Astro.props;
+const { lang, title, company, roles, tags, links, images, results, teamSize, companyContext, caseStudy } = Astro.props;
 const t = useTranslations(lang);
 
 // Screenshots not yet added to public/ render as placeholders until the file exists
@@ -52,17 +52,22 @@ const screenshots = images?.map((img) => ({
     </div>
   )}
 
+  <!-- Results lead the card -->
+  {results && results.length > 0 && (
+    <ul class="border-l-4 border-primary bg-primary/10 rounded-r-lg px-4 py-3 mb-6 space-y-1.5">
+      {results.map((result) => (
+        <li class="flex gap-2 font-medium text-text">
+          <span class="text-primary-light shrink-0" aria-hidden="true">▸</span>
+          <span>{result}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
   <!-- Description (slot) -->
   <div class="text-text-muted mb-6">
     <slot />
   </div>
-
-  <!-- Highlight -->
-  {highlight && (
-    <blockquote class="border-l-4 border-primary bg-primary/10 rounded-r-lg px-4 py-3 mb-6 text-text-muted italic">
-      {highlight}
-    </blockquote>
-  )}
 
   <!-- Case study -->
   {caseStudy && (
